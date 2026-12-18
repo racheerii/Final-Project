@@ -1,20 +1,28 @@
 /* DEVELOPER: Rachael Bulaon, IS117-003, Fall 2026 */
 
 :root {
-    --primary-color: #1a1a1a;
-    --accent-color: #2b4c7e;
-    --light-bg: #f8f9fa;
-    --surface-bg: #ffffff;
-    --border-color: #dee2e6;
-    --text-color: #212529;
-    --muted-text: #555e67;
+    --rose-base: #f4b1bd;
+    --rose-soft: #fdf2f4;
+    --rose-border: #efc7cf;
+    --rose-accent: #8b3a4f;
+    --rose-accent-hover: #6d283b;
+    --surface-bg: #fffdfd;
+    --text-color: #2f2026;
+    --muted-text: #6a4d57;
+    --font-cute: "Nunito", "Quicksand", "Trebuchet MS", Arial, sans-serif;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--font-cute);
     color: var(--text-color);
     background-color: var(--surface-bg);
-    line-height: 1.6;
+    line-height: 1.65;
+}
+
+h1, h2, h3, .navbar-brand {
+    font-family: var(--font-cute);
+    font-weight: 800;
+    letter-spacing: -0.01em;
 }
 
 /* Usability guideline: keep readable line lengths around 65ch */
@@ -23,21 +31,51 @@ body {
 }
 
 /* Header & Navigation */
-.navbar-brand {
-    font-weight: 700;
-    letter-spacing: -0.01em;
+.navbar {
+    background-color: var(--rose-soft) !important;
+    border-bottom-color: var(--rose-border) !important;
 }
 
-.nav-link.active {
+.navbar-brand {
+    color: var(--rose-accent-hover) !important;
+}
+
+.nav-link {
+    color: var(--text-color);
+    border-radius: 999px;
+    padding-inline: 0.85rem !important;
+}
+
+.nav-link:hover,
+.nav-link:focus,
+.dropdown-item:hover,
+.dropdown-item:focus {
+    color: var(--rose-accent-hover);
+    background-color: rgba(244, 177, 189, 0.35);
+}
+
+.nav-link.active,
+.dropdown-item.active {
+    color: #ffffff !important;
+    background-color: var(--rose-accent) !important;
     font-weight: 700;
+    text-decoration: none;
+}
+
+/* Breadcrumbs */
+.breadcrumb a {
+    color: var(--rose-accent);
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
     text-decoration: underline;
-    text-underline-offset: 4px;
 }
 
 /* Homepage-specific styling (different from interior pages) */
 .home-hero {
-    background-color: var(--light-bg);
-    border-bottom: 1px solid var(--border-color);
+    background: linear-gradient(135deg, var(--rose-soft) 0%, #fae0e5 100%);
+    border-bottom: 1px solid var(--rose-border);
 }
 
 .hero-img {
@@ -45,53 +83,75 @@ body {
     max-width: 420px;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    border-radius: 0.5rem;
-    border: 1px solid var(--border-color);
+    border-radius: 1.25rem;
+    border: 3px solid var(--rose-base);
+    box-shadow: 0 0.5rem 1.25rem rgba(139, 58, 79, 0.14);
 }
 
 .home-cta-band {
-    background-color: var(--light-bg);
-    border-top: 1px solid var(--border-color);
+    background-color: var(--rose-soft);
+    border-top: 1px solid var(--rose-border);
 }
 
 /* Interior page header */
 .interior-header {
-    background-color: var(--surface-bg);
-    border-bottom: 1px solid var(--border-color);
+    background-color: var(--rose-soft);
+    border-bottom: 1px solid var(--rose-border);
 }
 
 /* Cards */
 .feature-card {
-    background-color: var(--light-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 0.5rem;
+    background-color: var(--surface-bg);
+    border: 1.5px solid var(--rose-border);
+    border-radius: 1.1rem;
     transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .feature-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.08);
+    transform: translateY(-3px);
+    box-shadow: 0 0.45rem 1rem rgba(139, 58, 79, 0.14);
+}
+
+.card.border {
+    border-color: var(--rose-border) !important;
+    border-radius: 1.1rem;
+    background-color: var(--surface-bg);
 }
 
 .card-kicker {
-    font-size: 0.75rem;
-    font-weight: 700;
+    font-size: 0.78rem;
+    font-weight: 800;
     letter-spacing: 0.06em;
-    color: var(--muted-text);
+    color: var(--rose-accent);
     text-transform: uppercase;
+}
+
+/* Links & Form Controls */
+a:not(.btn):not(.navbar-brand):not(.nav-link):not(.dropdown-item) {
+    color: var(--rose-accent);
+}
+
+a:not(.btn):not(.navbar-brand):not(.nav-link):not(.dropdown-item):hover {
+    color: var(--rose-accent-hover);
+}
+
+.form-control:focus {
+    border-color: var(--rose-accent);
+    box-shadow: 0 0 0 0.25rem rgba(244, 177, 189, 0.45);
 }
 
 /* Sticky Footer */
 .site-footer {
-    background-color: var(--light-bg);
-    border-top: 1px solid var(--border-color);
-    font-size: 0.9rem;
+    background-color: var(--rose-soft);
+    border-top: 1px solid var(--rose-border);
+    font-size: 0.92rem;
     color: var(--muted-text);
 }
 
 .site-footer a {
-    color: var(--text-color);
+    color: var(--rose-accent-hover);
     text-decoration: none;
+    font-weight: 600;
 }
 
 .site-footer a:hover {
@@ -100,14 +160,17 @@ body {
 
 /* Buttons */
 .btn-dark-custom {
-    background-color: var(--primary-color);
+    background-color: var(--rose-accent);
     color: #ffffff;
-    border: 1px solid var(--primary-color);
+    border: 1px solid var(--rose-accent);
+    border-radius: 999px;
+    font-weight: 700;
 }
 
-.btn-dark-custom:hover {
-    background-color: var(--accent-color);
-    border-color: var(--accent-color);
+.btn-dark-custom:hover,
+.btn-dark-custom:focus {
+    background-color: var(--rose-accent-hover);
+    border-color: var(--rose-accent-hover);
     color: #ffffff;
 }
 
