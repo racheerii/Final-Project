@@ -1,0 +1,118 @@
+/* DEVELOPER: Rachael Bulaon, IS117-003, Fall 2026 */
+
+:root {
+    --primary-color: #1a1a1a;
+    --accent-color: #2b4c7e;
+    --light-bg: #f8f9fa;
+    --surface-bg: #ffffff;
+    --border-color: #dee2e6;
+    --text-color: #212529;
+    --muted-text: #555e67;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text-color);
+    background-color: var(--surface-bg);
+    line-height: 1.6;
+}
+
+/* Usability guideline: keep readable line lengths around 65ch */
+.readable-width {
+    max-width: 65ch;
+}
+
+/* Header & Navigation */
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.nav-link.active {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Homepage-specific styling (different from interior pages) */
+.home-hero {
+    background-color: var(--light-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.hero-img {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-color);
+}
+
+.home-cta-band {
+    background-color: var(--light-bg);
+    border-top: 1px solid var(--border-color);
+}
+
+/* Interior page header */
+.interior-header {
+    background-color: var(--surface-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Cards */
+.feature-card {
+    background-color: var(--light-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.08);
+}
+
+.card-kicker {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--muted-text);
+    text-transform: uppercase;
+}
+
+/* Sticky Footer */
+.site-footer {
+    background-color: var(--light-bg);
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9rem;
+    color: var(--muted-text);
+}
+
+.site-footer a {
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Buttons */
+.btn-dark-custom {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: 1px solid var(--primary-color);
+}
+
+.btn-dark-custom:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: #ffffff;
+}
+
+@media (max-width: 767.98px) {
+    .hero-img {
+        max-width: 100%;
+    }
+}
